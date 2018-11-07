@@ -1,0 +1,28 @@
+# Scheduler
+## Grid til WFS
+Når der hentes WFS data i scheduler kan der bruges et grid for at undgå at ramme loftet på services. Gridded genereres ved nedenstående php script som køres fra gc2core docker containeren. 
+
+`/var/www/geocloud2/app/scripts/utils php -f grid.php frederiksberg gc2_io_wfs_management bbox frb_grid_500m`
+
+Parametrene er:
+* Database
+* Schema
+* Input polygon
+* Navn på grid
+
+Herefter kan gridded bruges i scheduler urlen f.eks.
+
+`gc2_io_wfs_management.frb_grid_500m|https://some_wfs_url`
+
+## Lokale jobs
+Enkelte jobs kører i vores lokale gc2, da det enten ikke er landsdækkende (fx Frederiksberg Forsyning) eller der hvor gird systemet i scheduleren fejler. Herunder ses tabel med de jobs for nationale data, som kører lokalt pga. grid fejl.
+
+| Service | Lag |
+|---|---|
+|  Kulturarvsstyrelsen	 | bygning_fredningstatus_hoej  |
+|  Kulturarvsstyrelsen	 | bygning_fredningstatus_med  |
+|  Kulturarvsstyrelsen	 | bygning_fredningstatus_lav  |
+
+	
+	
+
