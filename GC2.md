@@ -23,6 +23,7 @@ Enkelte jobs kører i vores lokale gc2, da det enten ikke er landsdækkende (fx 
 |  Kulturarvsstyrelsen	 | bygning_fredningstatus_med  |
 |  Kulturarvsstyrelsen	 | bygning_fredningstatus_lav  |
 
-	
-	
+## Download schema
+Nogle services har ikke schema tilgængeligt. Det er en af de unoder jeg har støt på et par gange. Derfor lavede jeg optionen, med ikke at downloade schema. Det kan så gå galt i grid-download, da ikke er noget schema til at styre strukturen i de enkelte celler. Fx kan ogr2ogr godt synes et felt er INT i en celle og CHAR i en anden.
+
 
