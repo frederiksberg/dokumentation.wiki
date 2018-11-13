@@ -1,4 +1,11 @@
 # Scheduler
+## GC2.io
+Vi henter fremmedtabeller ind fra GC2.io ind i materitalized view i PostgreSQL hver nat på den interne gc2 server. Der er lavet en styretabel med de lag der ønskes at udstille til brugerne, da det langt fra er alle temaer fra f.eks. DAI der har interesse for sagsbehandlerne. Tabellen hedder `gc2_io_wfs_management.wfs_schema_table_names`. Når der skal oprettes/slettes/freshes views eller schema er der lavet SQL statements i to views:
+* `gc2_io_wfs_management.wfs_table_management_sql`
+* `gc2_io_wfs_management.wfs_schema_management_sql`
+
+
+
 ## Grid til WFS
 Når der hentes WFS data i scheduler kan der bruges et grid for at undgå at ramme loftet på services. Gridded genereres ved nedenstående php script som køres fra gc2core docker containeren. 
 
